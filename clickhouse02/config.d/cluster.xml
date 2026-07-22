@@ -1,0 +1,61 @@
+<clickhouse>
+    <!-- ============================================================
+         Listen on all interfaces so other containers / the host can
+         connect. The image ships this via docker_related_config.xml,
+         but our bind-mounted config.d/ replaces that whole directory,
+         so we must set it ourselves. Without it, Keeper (9181/9234)
+         binds to localhost only and the quorum can't form.
+         ============================================================ -->
+    <listen_host>0.0.0.0</listen_host>
+    <listen_host>::</listen_host>
+    <listen_try>1</listen_try>
+
+    <!-- ============================================================
+         Cluster topology: 3 shards, 1 replica each.
+         This block is IDENTICAL on all three nodes.
+         3 <shard> blocks  = 3 shards.
+         1 <replica> each  = 1 replica per shard.
+         ============================================================ -->
+    <remote_servers>
+        <cluster_3S_1R>
+            <!-- Shared secret for secure inter-node communication.
+                 Lets distributed/replicated queries authenticate between
+                 nodes and forward the querying user's identity, so we
+                 don't need to embed passwords per replica. Must be
+                 IDENTICAL on all nodes. -->
+            <secret>cluster_3S_1R_shared_secret</secret>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica>
+                    <host>clickhouse01</host>
+                    <port>9000</port>
+                </replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica>
+                    <host>clickhouse02</host>
+                    <port>9000</port>
+                </replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica>
+                    <host>clickhouse03</host>
+                    <port>9000</port>
+                </replica>
+            </shard>
+        </cluster_3S_1R>
+    </remote_servers>
+
+    <!-- ============================================================
+         Where ClickHouse finds the coordination service (Keeper).
+         Points at the 3 embedded Keepers on their client port 9181.
+         IDENTICAL on all three nodes.
+         ============================================================ -->
+    <zookeeper>
+        <node><host>clickhouse01</host><port>9181</port></node>
+        <node><host>clickhouse02</host><port>9181</port></node>
+        <node><host>clickhouse03</host><port>9181</port></node>
+    </zookeeper>
+</clickhouse>

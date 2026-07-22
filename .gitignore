@@ -1,0 +1,8 @@
+# Claude Code local session data
+.claude/
+
+# OS cruft
+.DS_Store
+
+# Any local data dirs if you switch from named volumes to bind mounts
+**/data/

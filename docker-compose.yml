@@ -1,0 +1,66 @@
+services:
+  clickhouse01:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse01
+    hostname: clickhouse01
+    environment:
+      CLICKHOUSE_PASSWORD: "changeme"   # enables network access for the default user (needed for inter-node traffic)
+    ports:
+      - "8124:8123"   # HTTP
+      - "9001:9000"   # native TCP
+    volumes:
+      - ./clickhouse01/config.d:/etc/clickhouse-server/config.d   # bind mount: config you edit
+      - clickhouse01-data:/var/lib/clickhouse                     # named volume: DB + Keeper data
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - ch_net
+
+  clickhouse02:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse02
+    hostname: clickhouse02
+    environment:
+      CLICKHOUSE_PASSWORD: "changeme"
+    ports:
+      - "8125:8123"
+      - "9002:9000"
+    volumes:
+      - ./clickhouse02/config.d:/etc/clickhouse-server/config.d
+      - clickhouse02-data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - ch_net
+
+  clickhouse03:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse03
+    hostname: clickhouse03
+    environment:
+      CLICKHOUSE_PASSWORD: "changeme"
+    ports:
+      - "8126:8123"
+      - "9003:9000"
+    volumes:
+      - ./clickhouse03/config.d:/etc/clickhouse-server/config.d
+      - clickhouse03-data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - ch_net
+
+networks:
+  ch_net:
+    driver: bridge
+
+volumes:
+  clickhouse01-data:
+  clickhouse02-data:
+  clickhouse03-data:
