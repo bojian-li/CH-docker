@@ -4,5 +4,8 @@
 # OS cruft
 .DS_Store
 
-# Any local data dirs if you switch from named volumes to bind mounts
+# Pre-existing local-only example, not part of this repo
+Keeper/
+
+# Local data dirs if switching from named volumes to bind mounts
 **/data/

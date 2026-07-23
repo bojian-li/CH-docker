@@ -1,0 +1,93 @@
+# 3 shards x 2 replicas = 6 ClickHouse nodes.
+# Keeper is embedded in nodes 01, 03, 05 only (3-node quorum).
+# Ports differ from the 3S/1R cluster so both can run side by side.
+# No container_name is set, so names won't clash with the other cluster;
+# nodes resolve each other by their compose service name (clickhouse01..06).
+# Use `docker compose exec <service>` to run commands in a node.
+
+x-clickhouse-common: &clickhouse-common
+  image: clickhouse/clickhouse-server:latest
+  environment:
+    CLICKHOUSE_PASSWORD: "changeme"
+  ulimits:
+    nofile:
+      soft: 262144
+      hard: 262144
+  networks:
+    - ch_net
+
+services:
+  # ---------- Shard 1 ----------
+  clickhouse01:                 # shard 1, replica 1  (+ Keeper id 1)
+    <<: *clickhouse-common
+    hostname: clickhouse01
+    ports:
+      - "8131:8123"
+      - "9011:9000"
+    volumes:
+      - ./clickhouse01/config.d:/etc/clickhouse-server/config.d
+      - clickhouse01-data:/var/lib/clickhouse
+
+  clickhouse02:                 # shard 1, replica 2
+    <<: *clickhouse-common
+    hostname: clickhouse02
+    ports:
+      - "8132:8123"
+      - "9012:9000"
+    volumes:
+      - ./clickhouse02/config.d:/etc/clickhouse-server/config.d
+      - clickhouse02-data:/var/lib/clickhouse
+
+  # ---------- Shard 2 ----------
+  clickhouse03:                 # shard 2, replica 1  (+ Keeper id 2)
+    <<: *clickhouse-common
+    hostname: clickhouse03
+    ports:
+      - "8133:8123"
+      - "9013:9000"
+    volumes:
+      - ./clickhouse03/config.d:/etc/clickhouse-server/config.d
+      - clickhouse03-data:/var/lib/clickhouse
+
+  clickhouse04:                 # shard 2, replica 2
+    <<: *clickhouse-common
+    hostname: clickhouse04
+    ports:
+      - "8134:8123"
+      - "9014:9000"
+    volumes:
+      - ./clickhouse04/config.d:/etc/clickhouse-server/config.d
+      - clickhouse04-data:/var/lib/clickhouse
+
+  # ---------- Shard 3 ----------
+  clickhouse05:                 # shard 3, replica 1  (+ Keeper id 3)
+    <<: *clickhouse-common
+    hostname: clickhouse05
+    ports:
+      - "8135:8123"
+      - "9015:9000"
+    volumes:
+      - ./clickhouse05/config.d:/etc/clickhouse-server/config.d
+      - clickhouse05-data:/var/lib/clickhouse
+
+  clickhouse06:                 # shard 3, replica 2
+    <<: *clickhouse-common
+    hostname: clickhouse06
+    ports:
+      - "8136:8123"
+      - "9016:9000"
+    volumes:
+      - ./clickhouse06/config.d:/etc/clickhouse-server/config.d
+      - clickhouse06-data:/var/lib/clickhouse
+
+networks:
+  ch_net:
+    driver: bridge
+
+volumes:
+  clickhouse01-data:
+  clickhouse02-data:
+  clickhouse03-data:
+  clickhouse04-data:
+  clickhouse05-data:
+  clickhouse06-data:

@@ -1,0 +1,51 @@
+<clickhouse>
+    <!-- ============================================================
+         Listen on all interfaces (our bind-mounted config.d replaces
+         the image's docker_related_config.xml, so we set it ourselves).
+         ============================================================ -->
+    <listen_host>0.0.0.0</listen_host>
+    <listen_host>::</listen_host>
+    <listen_try>1</listen_try>
+
+    <!-- ============================================================
+         Cluster topology: 3 shards, 2 replicas each.
+         IDENTICAL on all six nodes.
+         3 <shard> blocks   = 3 shards.
+         2 <replica> each   = 2 replicas per shard (data is duplicated).
+         ============================================================ -->
+    <remote_servers>
+        <cluster_3S_2R>
+            <!-- Shared secret: secures inter-node traffic and forwards the
+                 querying user's identity. IDENTICAL on all nodes. -->
+            <secret>cluster_3S_2R_shared_secret</secret>
+
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica><host>clickhouse01</host><port>9000</port></replica>
+                <replica><host>clickhouse02</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica><host>clickhouse03</host><port>9000</port></replica>
+                <replica><host>clickhouse04</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica><host>clickhouse05</host><port>9000</port></replica>
+                <replica><host>clickhouse06</host><port>9000</port></replica>
+            </shard>
+        </cluster_3S_2R>
+    </remote_servers>
+
+    <!-- ============================================================
+         Coordination service (Keeper). Only 3 Keepers exist — embedded
+         in nodes 01, 03, 05 — regardless of the 6 ClickHouse nodes.
+         Quorum sizing is about fault tolerance, not node count.
+         IDENTICAL on all six nodes.
+         ============================================================ -->
+    <zookeeper>
+        <node><host>clickhouse01</host><port>9181</port></node>
+        <node><host>clickhouse03</host><port>9181</port></node>
+        <node><host>clickhouse05</host><port>9181</port></node>
+    </zookeeper>
+</clickhouse>

@@ -1,0 +1,10 @@
+<clickhouse>
+    <!-- Node identity: shard 1, second replica.
+         This node is NOT a Keeper voter — no <keeper_server> block.
+         It still uses Keeper as a client via the <zookeeper> list in
+         cluster.xml (pointing at nodes 01, 03, 05). -->
+    <macros>
+        <shard>01</shard>
+        <replica>clickhouse02</replica>
+    </macros>
+</clickhouse>
