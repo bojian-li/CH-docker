@@ -1,0 +1,8 @@
+<clickhouse>
+    <!-- This node's identity. Fills in {shard}/{replica} in table paths.
+         DIFFERS per node. -->
+    <macros>
+        <shard>02</shard>
+        <replica>clickhouse02</replica>
+    </macros>
+</clickhouse>

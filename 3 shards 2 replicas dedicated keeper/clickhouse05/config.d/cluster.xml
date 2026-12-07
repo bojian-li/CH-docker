@@ -1,0 +1,46 @@
+<clickhouse>
+    <!-- ============================================================
+         Listen on all interfaces. Bind-mounting config.d/ replaces the
+         image's docker_related_config.xml, so we must set it ourselves.
+         ============================================================ -->
+    <listen_host>0.0.0.0</listen_host>
+    <listen_host>::</listen_host>
+    <listen_try>1</listen_try>
+
+    <!-- ============================================================
+         Cluster topology: 3 shards, 2 replicas each.
+         IDENTICAL on all six ClickHouse nodes.
+         ============================================================ -->
+    <remote_servers>
+        <cluster_3S_2R>
+            <!-- Shared secret for inter-node auth; must be IDENTICAL on all nodes. -->
+            <secret>cluster_3S_2R_shared_secret</secret>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica><host>clickhouse01</host><port>9000</port></replica>
+                <replica><host>clickhouse02</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica><host>clickhouse03</host><port>9000</port></replica>
+                <replica><host>clickhouse04</host><port>9000</port></replica>
+            </shard>
+            <shard>
+                <internal_replication>true</internal_replication>
+                <replica><host>clickhouse05</host><port>9000</port></replica>
+                <replica><host>clickhouse06</host><port>9000</port></replica>
+            </shard>
+        </cluster_3S_2R>
+    </remote_servers>
+
+    <!-- ============================================================
+         Coordination service: the 3 DEDICATED Keeper containers.
+         No <keeper_server> block here — ClickHouse nodes are Keeper
+         clients only. IDENTICAL on all six ClickHouse nodes.
+         ============================================================ -->
+    <zookeeper>
+        <node><host>keeper01</host><port>9181</port></node>
+        <node><host>keeper02</host><port>9181</port></node>
+        <node><host>keeper03</host><port>9181</port></node>
+    </zookeeper>
+</clickhouse>
