@@ -6,15 +6,15 @@ Reproducible, self-contained [ClickHouse](https://clickhouse.com/) cluster examp
 
 | Folder | Topology | Nodes | Keepers | Optimized for |
 |--------|----------|-------|---------|---------------|
-| [`3 shards 1 replica/`](./3%20shards%201%20replica) | 3 shards × 1 replica | 3 | 3 | Scale & speed (no data redundancy) |
-| [`3 shards 2 replicas/`](./3%20shards%202%20replicas) | 3 shards × 2 replicas | 6 | 3 | Scale & speed **+ high availability** |
-| [`3 shards 1 replica dedicated keeper/`](./3%20shards%201%20replica%20dedicated%20keeper) | 3 shards × 1 replica | 3 | 3 (separate containers) | Production-style Keeper isolation |
-| [`3 shards 2 replicas dedicated keeper/`](./3%20shards%202%20replicas%20dedicated%20keeper) | 3 shards × 2 replicas | 6 | 3 (separate containers) | HA **+** production-style Keeper isolation |
+| [`3-shards-1-replica/`](./3-shards-1-replica) | 3 shards × 1 replica | 3 | 3 | Scale & speed (no data redundancy) |
+| [`3-shards-2-replicas/`](./3-shards-2-replicas) | 3 shards × 2 replicas | 6 | 3 | Scale & speed **+ high availability** |
+| [`3-shards-1-replica-dedicated-keeper/`](./3-shards-1-replica-dedicated-keeper) | 3 shards × 1 replica | 3 | 3 (separate containers) | Production-style Keeper isolation |
+| [`3-shards-2-replicas-dedicated-keeper/`](./3-shards-2-replicas-dedicated-keeper) | 3 shards × 2 replicas | 6 | 3 (separate containers) | HA **+** production-style Keeper isolation |
 
 Each folder is fully self-contained with its own `docker-compose.yml`, per-node config, and a detailed README. Start with any of them:
 
 ```bash
-cd "3 shards 1 replica"    # or any other cluster folder
+cd 3-shards-1-replica    # or any other cluster folder
 docker compose up -d
 ```
 

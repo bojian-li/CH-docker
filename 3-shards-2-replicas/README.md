@@ -6,7 +6,7 @@ A high-availability [ClickHouse](https://clickhouse.com/) cluster under Docker C
 - **3 embedded Keepers** — a Raft quorum on nodes 01/03/05 (the other three nodes are pure ClickHouse servers)
 - **Cluster name:** `cluster_3S_2R`
 
-> This is the high-availability sibling of the `3 shards 1 replica` cluster. Same sharding/speed, plus a second copy of every shard so a single node can fail with **zero data loss and no downtime**.
+> This is the high-availability sibling of the `3-shards-1-replica` cluster. Same sharding/speed, plus a second copy of every shard so a single node can fail with **zero data loss and no downtime**.
 
 ## Why 6 ClickHouse nodes but only 3 Keepers?
 
@@ -61,7 +61,7 @@ docker compose up -d
 docker compose ps
 ```
 
-This cluster uses distinct ports (8131–8136 / 9011–9016) and auto-named containers, so it runs **alongside** the `3 shards 1 replica` cluster without conflict. Run node commands with `docker compose exec <service>`:
+This cluster uses distinct ports (8131–8136 / 9011–9016) and auto-named containers, so it runs **alongside** the `3-shards-1-replica` cluster without conflict. Run node commands with `docker compose exec <service>`:
 
 ```bash
 docker compose exec clickhouse01 clickhouse-client --password changeme

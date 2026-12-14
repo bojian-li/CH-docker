@@ -1,6 +1,6 @@
 # ClickHouse Cluster — 3 Shards × 1 Replica with Dedicated Keeper Nodes
 
-Same 3S×1R topology as [`3 shards 1 replica/`](../3%20shards%201%20replica), but ClickHouse Keeper runs in **3 separate containers** (the standalone `clickhouse/clickhouse-keeper` image) instead of being embedded inside the ClickHouse servers.
+Same 3S×1R topology as [`3-shards-1-replica/`](../3-shards-1-replica), but ClickHouse Keeper runs in **3 separate containers** (the standalone `clickhouse/clickhouse-keeper` image) instead of being embedded inside the ClickHouse servers.
 
 - **3 ClickHouse nodes** — 3 shards, 1 replica each (Keeper *clients* only)
 - **3 dedicated Keeper nodes** — a 3-node Raft quorum, no table data
